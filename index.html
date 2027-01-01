@@ -3,31 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عماد حنا 2027 — الإدارة المالية</title>
+  <title>عماد حنا 2027 — الإدارة المالية الكاملة</title>
   <style>
-    :root { --bg:#f3f6f5; --card:#fff; --ink:#0f172a; --muted:#64748b; --primary:#0f766e; --primary-dark:#115e59; --border:#e2e8f0; --ok:#15803d; --bad:#b91c1c; --radius:14px; }
+    :root{
+      --bg:#f3f6f5;--card:#fff;--ink:#0f172a;--muted:#64748b;
+      --primary:#0f766e;--primary-dark:#115e59;--accent:#1d4ed8;
+      --ok:#15803d;--warn:#b45309;--bad:#b91c1c;--border:#e2e8f0;--radius:14px;
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px}
     header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:14px 18px;position:sticky;top:0;z-index:30}
-    .header-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-    .container{max-width:1100px;margin:16px auto;padding:0 14px}
+    .header-inner{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .container{max-width:1240px;margin:16px auto;padding:0 14px}
     .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
     .tab-btn{border:1px solid var(--border);background:#fff;color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;font-weight:700}
     .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
     .panel{display:none}.panel.active{display:block}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
-    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px}
-    .metric{font-size:22px;font-weight:800;margin-top:4px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+    .metric{font-size:22px;font-weight:800;margin-top:4px}
+    .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+    .b-ok{background:#dcfce7;color:var(--ok)}.b-warn{background:#fef3c7;color:var(--warn)}.b-bad{background:#fee2e2;color:var(--bad)}
     .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-    input,select{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-family:inherit}
+    input,select,textarea{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-family:inherit;background:#fff}
     button{border:none;border-radius:8px;padding:9px 14px;font-family:inherit;font-weight:700;cursor:pointer}
-    .btn-primary{background:var(--primary);color:#fff}.btn-soft{background:#f1f5f9;color:var(--ink);border:1px solid #cbd5e1}.btn-danger{background:#fee2e2;color:var(--bad)}
-    table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--border);padding:8px;text-align:right}
-    .fab{position:fixed;left:18px;bottom:18px;z-index:40;background:var(--primary);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px}
+    .btn-primary{background:var(--primary);color:#fff}.btn-accent{background:var(--accent);color:#fff}
+    .btn-soft{background:#f1f5f9;color:var(--ink);border:1px solid #cbd5e1}.btn-danger{background:#fee2e2;color:var(--bad)}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{border-bottom:1px solid var(--border);padding:8px;text-align:right}
+    .table-wrap{overflow-x:auto}
+    .fab{position:fixed;left:18px;bottom:18px;z-index:40;background:var(--primary);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;box-shadow:0 8px 24px rgba(15,118,110,.3)}
     .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
     .modal-backdrop.open{display:flex}
-    .modal{background:#fff;width:100%;max-width:460px;border-radius:var(--radius);padding:18px}
+    .modal{background:#fff;width:100%;max-width:490px;border-radius:var(--radius);padding:18px;max-height:92vh;overflow-y:auto}
     .field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+    .bar-bg{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px}
+    .bar-fill{height:100%;background:var(--primary)}
     @media print{header,.tabs,.fab,.no-print,.modal-backdrop{display:none!important}.panel{display:block!important}}
   </style>
 </head>
@@ -35,76 +47,185 @@
   <header>
     <div class="header-inner">
       <div>
-        <strong>عماد حنا 2027 — الإدارة المالية</strong>
-        <div style="font-size:12px;opacity:.9">السنة المالية: 2026-12-29 إلى 2027-12-31</div>
+        <strong>عماد حنا 2027 — الإدارة المالية الكاملة</strong>
+        <div style="font-size:12px;opacity:.92">السنة المالية: 2026-12-29 إلى 2027-12-31 • إكسيت + خاص + عهد المكتب</div>
       </div>
       <div class="row no-print">
         <span id="saveStatus" style="font-size:12px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px">محفوظ تلقائياً</span>
+        <button class="btn-soft" type="button" onclick="shareWhatsApp()">واتساب</button>
+        <button class="btn-soft" type="button" onclick="shareEmail()">إيميل</button>
         <button class="btn-soft" type="button" onclick="window.print()">حفظ PDF</button>
       </div>
     </div>
   </header>
 
   <div class="container">
-    <nav class="tabs no-print">
+    <nav class="tabs no-print" id="tabBar">
       <button class="tab-btn active" type="button" data-tab="dashboard">لوحة المتابعة</button>
+      <button class="tab-btn" type="button" data-tab="target">متابعة المستهدف اليومي</button>
       <button class="tab-btn" type="button" data-tab="journal">اليومي</button>
+      <button class="tab-btn" type="button" data-tab="monthly">الملخص الشهري</button>
       <button class="tab-btn" type="button" data-tab="installments">الأهداف والأقساط</button>
+      <button class="tab-btn" type="button" data-tab="weekly">الملخص الأسبوعي</button>
+      <button class="tab-btn" type="button" data-tab="categories">تحليل الفئات</button>
+      <button class="tab-btn" type="button" data-tab="work">إكسيت والأوفر تايم / العهد</button>
       <button class="tab-btn" type="button" data-tab="backup">التقارير والنسخ الاحتياطي</button>
     </nav>
 
+    <!-- 1. لوحة المتابعة -->
     <section class="panel active" id="tab-dashboard">
-      <div class="card" style="margin-bottom:12px">
+      <div class="card">
         <div class="row" style="justify-content:space-between">
-          <strong>ملخص الأداء المالي اليومي</strong>
+          <div>
+            <strong>ملخص الأداء المالي اليومي</strong>
+            <div id="dashStatusBadge" style="margin-top:4px"></div>
+          </div>
           <div class="row">
             <label>عرض يوم:</label>
-            <input type="date" id="dashboardDate" value="2026-12-29" />
+            <input type="date" id="dashboardDate" value="2027-01-01" />
           </div>
         </div>
       </div>
       <div class="grid">
-        <div class="card"><div>الدخل حتى اليوم (هدف 600,000)</div><div class="metric ok" id="mInc">0 ج.م</div></div>
-        <div class="card"><div>المصروفات حتى اليوم (سقف 450,000)</div><div class="metric bad" id="mExp">0 ج.م</div></div>
-        <div class="card"><div>صافي الادخار (هدف 150,000)</div><div class="metric" id="mSav">0 ج.م</div></div>
+        <div class="card"><div>الدخل حتى اليوم (هدف 600,000)</div><div class="metric ok" id="mInc">0 ج.م</div><div class="bar-bg"><div class="bar-fill" id="bInc" style="width:0%"></div></div></div>
+        <div class="card"><div>المصروفات حتى اليوم (سقف 450,000)</div><div class="metric bad" id="mExp">0 ج.م</div><div class="bar-bg"><div class="bar-fill" id="bExp" style="width:0%;background:var(--bad)"></div></div></div>
+        <div class="card"><div>صافي الادخار (هدف 150,000)</div><div class="metric" id="mSav">0 ج.م</div><div id="mVar" style="font-size:12px;color:var(--muted);margin-top:6px"></div></div>
+        <div class="card" style="text-align:center">
+          <div>عداد التباين (Gauge)</div>
+          <canvas id="gaugeCanvas" width="190" height="105"></canvas>
+          <div id="gaugeLabel" style="font-size:12px;font-weight:700"></div>
+        </div>
       </div>
       <div class="card">
-        <strong>مؤشر الدخل والمصروفات (14 يوماً)</strong>
-        <canvas id="dashChart" height="140" style="width:100%;display:block;margin-top:8px"></canvas>
+        <strong>مؤشر الدخل والمصروفات اليومي (14 يوماً)</strong>
+        <canvas id="dashChart" height="150" style="width:100%;display:block;margin-top:8px"></canvas>
       </div>
     </section>
 
+    <!-- 2. متابعة المستهدف اليومي -->
+    <section class="panel" id="tab-target">
+      <div class="card">
+        <strong>متابعة المستهدف اليومي والانحراف</strong>
+        <div class="grid" style="margin-top:10px">
+          <div class="card"><div>المستهدف اليومي للدخل</div><div class="metric ok" id="tDailyInc">1,643.84 ج.م</div></div>
+          <div class="card"><div>السقف اليومي للمصروف</div><div class="metric bad" id="tDailyExp">1,232.88 ج.م</div></div>
+          <div class="card"><div>فائض / عجز اليوم المختار</div><div class="metric" id="tDiff">0 ج.م</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. اليومي -->
     <section class="panel" id="tab-journal">
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
           <strong>سجل الحركات اليومية</strong>
-          <button class="btn-primary" type="button" onclick="openTxModal()">+ إضافة حركة</button>
+          <div class="row">
+            <select id="filterScope" onchange="render()">
+              <option value="all">كل الجهات</option>
+              <option value="شخصي">شخصي</option>
+              <option value="إكسيت">إكسيت</option>
+              <option value="عمل حر">عمل حر</option>
+              <option value="المكتب">المكتب</option>
+              <option value="د. إسلام عنان">د. إسلام عنان</option>
+              <option value="د. أحمد إبراهيم">د. أحمد إبراهيم</option>
+            </select>
+            <button class="btn-primary" type="button" onclick="openTxModal()">+ إضافة حركة</button>
+          </div>
         </div>
-        <table>
-          <thead><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>القيمة</th><th>ملاحظات</th><th class="no-print">إجراءات</th></tr></thead>
-          <tbody id="journalBody"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>النوع</th><th>الجهة</th><th>البند</th><th>المحفظة</th><th>القيمة</th><th>ملاحظات</th><th class="no-print">إجراءات</th></tr></thead>
+            <tbody id="journalBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
+    <!-- 4. الملخص الشهري -->
+    <section class="panel" id="tab-monthly">
+      <div class="card">
+        <strong>الملخص الشهري (2027)</strong>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>الشهر</th><th>الدخل</th><th>المصروفات</th><th>الصافي</th><th>الحالة</th></tr></thead>
+            <tbody id="monthlyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. الأهداف والأقساط -->
     <section class="panel" id="tab-installments">
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <strong>الأقساط الشهرية</strong>
+          <strong>الأقساط والالتزامات الشهرية</strong>
           <button class="btn-primary" type="button" onclick="openInstModal()">+ إضافة قسط</button>
         </div>
-        <table>
-          <thead><tr><th>القسط</th><th>القيمة الشهرية</th><th>يوم الاستحقاق</th><th>ملاحظة</th><th class="no-print">إجراءات</th></tr></thead>
-          <tbody id="instBody"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>القسط</th><th>القيمة الشهرية</th><th>يوم الاستحقاق</th><th>ملاحظة</th><th class="no-print">إجراءات</th></tr></thead>
+            <tbody id="instBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
+    <!-- 6. الملخص الأسبوعي -->
+    <section class="panel" id="tab-weekly">
+      <div class="card">
+        <strong>الملخص الأسبوعي (بدءاً من 2026-12-25)</strong>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>الأسبوع</th><th>الفترة</th><th>الدخل</th><th>المصروفات</th><th>الصافي</th></tr></thead>
+            <tbody id="weeklyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. تحليل الفئات -->
+    <section class="panel" id="tab-categories">
+      <div class="card">
+        <strong>تحليل الفئات والنسب المئوية</strong>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>البند / الفئة</th><th>إجمالي المصروفات</th><th>النسبة %</th></tr></thead>
+            <tbody id="catBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. إكسيت والأوفر تايم / العهد -->
+    <section class="panel" id="tab-work">
+      <div class="card">
+        <strong>حاسبة أوفر تايم إكسيت (1.7x)</strong>
+        <div class="row" style="margin-top:10px">
+          <div class="field"><label>الأجر اليومي الأساسي (EGP)</label><input type="number" id="otBase" value="650" onchange="calcOT()" /></div>
+          <div class="field"><label>ساعات إضافية خارج 9ص-5م</label><input type="number" id="otHours" value="0" step="0.5" onchange="calcOT()" /></div>
+          <div class="field"><label>أيام جمعة/سبت أو إجازات رسمية</label><input type="number" id="otDays" value="0" onchange="calcOT()" /></div>
+          <div class="field"><label>عمولات إضافية</label><input type="number" id="otComm" value="0" onchange="calcOT()" /></div>
+        </div>
+        <div class="metric ok" id="otResult">إجمالي الأوفر تايم والعمولات: 0 ج.م</div>
+      </div>
+      <div class="card">
+        <strong>ملخص عهد ومصاريف الحسابات (المكتب / د. إسلام عنان / د. أحمد إبراهيم)</strong>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>الجهة</th><th>دخل / عهدة</th><th>مصروفات</th><th>الرصيد المتبقي</th></tr></thead>
+            <tbody id="accBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. التقارير والنسخ الاحتياطي -->
     <section class="panel" id="tab-backup">
       <div class="card">
-        <strong>النسخ الاحتياطي والاستيراد</strong>
+        <strong>النسخ الاحتياطي والاستيراد (JSON / CSV)</strong>
         <div class="row no-print" style="margin-top:10px">
           <button class="btn-primary" type="button" onclick="exportJSON()">تصدير JSON</button>
+          <button class="btn-accent" type="button" onclick="exportCSV()">تصدير CSV (للحسابات)</button>
           <label class="btn-soft" style="cursor:pointer">استيراد JSON <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" /></label>
           <button class="btn-danger" type="button" onclick="resetData()">استعادة الافتراضي</button>
         </div>
@@ -120,7 +241,9 @@
       <input type="hidden" id="txId" />
       <div class="field"><label>التاريخ</label><input type="date" id="txDate" /></div>
       <div class="field"><label>النوع</label><select id="txType"><option value="دخل">دخل</option><option value="مصروف">مصروف</option></select></div>
-      <div class="field"><label>البند</label><input id="txCat" value="مصاريف شخصية" /></div>
+      <div class="field"><label>الجهة</label><select id="txScope"><option>شخصي</option><option>إكسيت</option><option>عمل حر</option><option>المكتب</option><option>د. إسلام عنان</option><option>د. أحمد إبراهيم</option></select></div>
+      <div class="field"><label>البند</label><select id="txCat"><option>راتب / دخل أساسي</option><option>أوفر تايم / عمولة</option><option>مصاريف شخصية</option><option>منزل</option><option>سيارة (أفيو)</option><option>أقساط والتزامات</option><option>عهدة / مشاوير عمل</option><option>أخرى</option></select></div>
+      <div class="field"><label>المحفظة</label><select id="txWallet"><option>كاش</option><option>InstaPay</option><option>بنك مصر</option><option>CIB</option><option>فودافون كاش</option></select></div>
       <div class="field"><label>القيمة (EGP)</label><input type="number" id="txAmt" step="0.01" /></div>
       <div class="field"><label>ملاحظات</label><input id="txNotes" /></div>
       <div class="row" style="justify-content:flex-end">
@@ -146,19 +269,30 @@
   </div>
 
   <script>
-    const KEY = 'emad_hanna_2027_clean_v1';
+    const KEY = 'emad_hanna_2027_full_v1';
+    const LEGACY_KEY = 'emad_hanna_2027_clean_v1';
     const DEF = {
       tx: [
-        { id:'1', date:'2026-12-29', type:'دخل', cat:'راتب / دخل أساسي', amt:650, notes:'راتب اكسيت' },
-        { id:'2', date:'2026-12-29', type:'مصروف', cat:'مصاريف شخصية', amt:120, notes:'مصروف اليوم' }
+        { id:'1', date:'2026-12-29', type:'دخل', scope:'إكسيت', cat:'راتب / دخل أساسي', wallet:'بنك مصر', amt:650, notes:'دخل اليوم من الشيت' },
+        { id:'2', date:'2026-12-29', type:'مصروف', scope:'شخصي', cat:'مصاريف شخصية', wallet:'كاش', amt:120, notes:'مصروف مبدئي' }
       ],
       inst: [
-        { id:'i1', name:'بنك مصر', amt:2280, day:5, note:'' },
+        { id:'i1', name:'بنك مصر', amt:2280, day:5, note:'قسط شهري' },
         { id:'i2', name:'قسط بنك CIB', amt:7820, day:30, note:'24 شهراً' }
       ]
     };
     let db = load();
-    function load(){ try{ const r = JSON.parse(localStorage.getItem(KEY)); return r && Array.isArray(r.tx) ? r : JSON.parse(JSON.stringify(DEF)); }catch{ return JSON.parse(JSON.stringify(DEF)); } }
+    function load(){
+      try{
+        const r = JSON.parse(localStorage.getItem(KEY));
+        if(r && Array.isArray(r.tx)) return r;
+        const leg = JSON.parse(localStorage.getItem(LEGACY_KEY));
+        if(leg && Array.isArray(leg.tx)){
+          return { tx: leg.tx.map(x=>({ scope:'شخصي', wallet:'كاش', ...x })), inst: Array.isArray(leg.inst)?leg.inst:DEF.inst };
+        }
+      }catch{}
+      return JSON.parse(JSON.stringify(DEF));
+    }
     function save(){ localStorage.setItem(KEY, JSON.stringify(db)); document.getElementById('saveStatus').textContent='محفوظ تلقائياً'; render(); }
     function fmt(n){ return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' ج.م'; }
 
@@ -167,23 +301,34 @@
       document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
       b.classList.add('active');
       document.getElementById('tab-'+b.dataset.tab).classList.add('active');
-      drawChart();
+      drawChart(); drawGauge();
     }));
 
     function openTxModal(id){
       const t = id ? db.tx.find(x=>x.id===id) : null;
       document.getElementById('txTitle').textContent = t ? 'تعديل حركة' : 'إضافة حركة';
       document.getElementById('txId').value = t ? t.id : '';
-      document.getElementById('txDate').value = t ? t.date : (document.getElementById('dashboardDate').value || '2026-12-29');
+      document.getElementById('txDate').value = t ? t.date : (document.getElementById('dashboardDate').value || '2027-01-01');
       document.getElementById('txType').value = t ? t.type : 'مصروف';
+      document.getElementById('txScope').value = t ? (t.scope||'شخصي') : 'شخصي';
       document.getElementById('txCat').value = t ? t.cat : 'مصاريف شخصية';
+      document.getElementById('txWallet').value = t ? (t.wallet||'كاش') : 'كاش';
       document.getElementById('txAmt').value = t ? t.amt : '';
       document.getElementById('txNotes').value = t ? (t.notes||'') : '';
       document.getElementById('txModal').classList.add('open');
     }
     function saveTx(){
       const id = document.getElementById('txId').value;
-      const rec = { id: id||String(Date.now()), date: document.getElementById('txDate').value, type: document.getElementById('txType').value, cat: document.getElementById('txCat').value.trim()||'أخرى', amt: Number(document.getElementById('txAmt').value)||0, notes: document.getElementById('txNotes').value.trim() };
+      const rec = {
+        id: id||String(Date.now()),
+        date: document.getElementById('txDate').value,
+        type: document.getElementById('txType').value,
+        scope: document.getElementById('txScope').value,
+        cat: document.getElementById('txCat').value,
+        wallet: document.getElementById('txWallet').value,
+        amt: Number(document.getElementById('txAmt').value)||0,
+        notes: document.getElementById('txNotes').value.trim()
+      };
       if(!rec.date || rec.amt<=0) return alert('أدخل تاريخاً وقيمة صحيحة.');
       if(id) db.tx = db.tx.map(x=>x.id===id?rec:x); else db.tx.push(rec);
       save(); closeModal('txModal');
@@ -201,7 +346,7 @@
     }
     function saveInst(){
       const id = document.getElementById('instId').value;
-      const rec = { id: id||String(Date.now()), name: document.getElementById('instName').value.trim()||'قسط', amt: Number(document.getElementById('instAmt').value)||0, day: Number(document.getElementById('instDay').value)||1, note: document.getElementById('instNote').value.trim() };
+      const rec = { id:id||String(Date.now()), name:document.getElementById('instName').value.trim()||'قسط', amt:Number(document.getElementById('instAmt').value)||0, day:Number(document.getElementById('instDay').value)||1, note:document.getElementById('instNote').value.trim() };
       if(id) db.inst = db.inst.map(x=>x.id===id?rec:x); else db.inst.push(rec);
       save(); closeModal('instModal');
     }
@@ -210,7 +355,12 @@
 
     function exportJSON(){
       const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'emad-2027-backup.json'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'emad-2027-full-backup.json'; a.click();
+    }
+    function exportCSV(){
+      const rows = [['التاريخ','النوع','الجهة','البند','المحفظة','القيمة','ملاحظات'], ...db.tx.map(x=>[x.date,x.type,x.scope||'',x.cat,x.wallet||'',x.amt,x.notes||''])];
+      const csv = '\uFEFF' + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})); a.download = 'emad-2027-accounting.csv'; a.click();
     }
     function importJSON(e){
       const f = e.target.files?.[0]; if(!f) return;
@@ -219,16 +369,57 @@
     }
     function resetData(){ if(confirm('استعادة البيانات الافتراضية؟')){ db = JSON.parse(JSON.stringify(DEF)); save(); } }
 
-    function render(){
-      const d = document.getElementById('dashboardDate').value || '2026-12-29';
+    function calcOT(){
+      const base = Number(document.getElementById('otBase').value)||0;
+      const hrRate = base / 8;
+      const hrs = Number(document.getElementById('otHours').value)||0;
+      const days = Number(document.getElementById('otDays').value)||0;
+      const comm = Number(document.getElementById('otComm').value)||0;
+      const total = (hrs * hrRate * 1.7) + (days * base * 1.7) + comm;
+      document.getElementById('otResult').textContent = 'إجمالي الأوفر تايم والعمولات: ' + fmt(total);
+    }
+
+    function summaryText(){
+      const d = document.getElementById('dashboardDate').value || '2027-01-01';
       const inc = db.tx.filter(x=>x.date<=d && x.type==='دخل').reduce((s,x)=>s+x.amt,0);
       const exp = db.tx.filter(x=>x.date<=d && x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+      return `تقرير عماد حنا 2027 (${d})\nالدخل: ${fmt(inc)}\nالمصروفات: ${fmt(exp)}\nالصافي: ${fmt(inc-exp)}`;
+    }
+    function shareWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank'); }
+    function shareEmail(){ window.location.href = 'mailto:?subject='+encodeURIComponent('تقرير 2027')+'&body='+encodeURIComponent(summaryText()); }
+
+    function render(){
+      const d = document.getElementById('dashboardDate').value || '2027-01-01';
+      const inc = db.tx.filter(x=>x.date<=d && x.type==='دخل').reduce((s,x)=>s+x.amt,0);
+      const exp = db.tx.filter(x=>x.date<=d && x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+      const net = inc - exp;
       document.getElementById('mInc').textContent = fmt(inc);
       document.getElementById('mExp').textContent = fmt(exp);
-      const sav = document.getElementById('mSav'); sav.textContent = fmt(inc-exp); sav.className = 'metric '+(inc-exp>=0?'ok':'bad');
+      const sav = document.getElementById('mSav'); sav.textContent = fmt(net); sav.className = 'metric '+(net>=0?'ok':'bad');
+      document.getElementById('bInc').style.width = Math.min(100,(inc/600000)*100)+'%';
+      document.getElementById('bExp').style.width = Math.min(100,(exp/450000)*100)+'%';
 
-      document.getElementById('journalBody').innerHTML = [...db.tx].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`
-        <tr><td>${x.date}</td><td>${x.type}</td><td>${x.cat}</td><td>${fmt(x.amt)}</td><td>${x.notes||'—'}</td>
+      const start = new Date('2026-12-29T00:00:00Z');
+      const cur = new Date(d+'T00:00:00Z');
+      const daysElapsed = Math.max(1, Math.floor((cur-start)/86400000)+1);
+      const targetNetToDate = (150000/365)*daysElapsed;
+      const variance = net - targetNetToDate;
+      document.getElementById('mVar').textContent = `التباين مقابل المستهدف حتى اليوم: ${variance>=0?'+':''}${fmt(variance)}`;
+      const badge = document.getElementById('dashStatusBadge');
+      if(variance>=0) badge.innerHTML = '<span class="badge b-ok">أخضر: أعلى من المستهدف</span>';
+      else if(variance>=-1500) badge.innerHTML = '<span class="badge b-warn">أصفر: انحراف بسيط</span>';
+      else badge.innerHTML = '<span class="badge b-bad">أحمر: تحت المستهدف</span>';
+
+      document.getElementById('tDailyInc').textContent = fmt(600000/365);
+      document.getElementById('tDailyExp').textContent = fmt(450000/365);
+      const dayInc = db.tx.filter(x=>x.date===d && x.type==='دخل').reduce((s,x)=>s+x.amt,0);
+      const dayExp = db.tx.filter(x=>x.date===d && x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+      const tDiff = document.getElementById('tDiff'); tDiff.textContent = fmt(dayInc-dayExp); tDiff.className = 'metric '+(dayInc-dayExp>=0?'ok':'bad');
+
+      const scopeFilter = document.getElementById('filterScope').value;
+      const list = db.tx.filter(x=>scopeFilter==='all'||(x.scope||'شخصي')===scopeFilter).sort((a,b)=>b.date.localeCompare(a.date));
+      document.getElementById('journalBody').innerHTML = list.map(x=>`
+        <tr><td>${x.date}</td><td>${x.type}</td><td>${x.scope||'شخصي'}</td><td>${x.cat}</td><td>${x.wallet||'كاش'}</td><td>${fmt(x.amt)}</td><td>${x.notes||'—'}</td>
         <td class="no-print"><button class="btn-soft" type="button" onclick="openTxModal('${x.id}')">تعديل</button> <button class="btn-danger" type="button" onclick="delTx('${x.id}')">حذف</button></td></tr>
       `).join('');
 
@@ -236,24 +427,82 @@
         <tr><td>${i.name}</td><td>${fmt(i.amt)}</td><td>${i.day}</td><td>${i.note||'—'}</td>
         <td class="no-print"><button class="btn-soft" type="button" onclick="openInstModal('${i.id}')">تعديل</button> <button class="btn-danger" type="button" onclick="delInst('${i.id}')">حذف</button></td></tr>
       `).join('');
+
+      const months = ['2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09','2027-10','2027-11','2027-12'];
+      document.getElementById('monthlyBody').innerHTML = months.map(m=>{
+        const mi = db.tx.filter(x=>x.date.startsWith(m)&&x.type==='دخل').reduce((s,x)=>s+x.amt,0);
+        const me = db.tx.filter(x=>x.date.startsWith(m)&&x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+        const ms = mi-me;
+        return `<tr><td>${m}</td><td>${fmt(mi)}</td><td>${fmt(me)}</td><td class="${ms>=0?'ok':'bad'}">${fmt(ms)}</td><td><span class="badge ${ms>=0?'b-ok':'b-bad'}">${ms>=0?'فائض':'عجز'}</span></td></tr>`;
+      }).join('');
+
+      const wStart = new Date('2026-12-25T00:00:00Z');
+      let wRows = '';
+      for(let w=0;w<8;w++){
+        const s = new Date(wStart.getTime()+w*7*86400000).toISOString().slice(0,10);
+        const e = new Date(wStart.getTime()+(w*7+6)*86400000).toISOString().slice(0,10);
+        const wi = db.tx.filter(x=>x.date>=s&&x.date<=e&&x.type==='دخل').reduce((a,b)=>a+b.amt,0);
+        const we = db.tx.filter(x=>x.date>=s&&x.date<=e&&x.type==='مصروف').reduce((a,b)=>a+b.amt,0);
+        wRows += `<tr><td>أسبوع ${w+1}</td><td>${s} → ${e}</td><td>${fmt(wi)}</td><td>${fmt(we)}</td><td class="${wi-we>=0?'ok':'bad'}">${fmt(wi-we)}</td></tr>`;
+      }
+      document.getElementById('weeklyBody').innerHTML = wRows;
+
+      const expList = db.tx.filter(x=>x.type==='مصروف');
+      const totalExp = expList.reduce((s,x)=>s+x.amt,0)||1;
+      const cats = {};
+      expList.forEach(x=>{ cats[x.cat]=(cats[x.cat]||0)+x.amt; });
+      document.getElementById('catBody').innerHTML = Object.entries(cats).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v)}</td><td>${((v/totalExp)*100).toFixed(1)}%</td></tr>`).join('') || '<tr><td colspan="3">لا توجد مصروفات</td></tr>';
+
+      const accs = ['المكتب','د. إسلام عنان','د. أحمد إبراهيم'];
+      document.getElementById('accBody').innerHTML = accs.map(a=>{
+        const ai = db.tx.filter(x=>(x.scope||'')===a&&x.type==='دخل').reduce((s,x)=>s+x.amt,0);
+        const ae = db.tx.filter(x=>(x.scope||'')===a&&x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+        return `<tr><td>${a}</td><td>${fmt(ai)}</td><td>${fmt(ae)}</td><td class="${ai-ae>=0?'ok':'bad'}">${fmt(ai-ae)}</td></tr>`;
+      }).join('');
+
+      calcOT();
       drawChart();
+      drawGauge();
     }
+
     function drawChart(){
       const c = document.getElementById('dashChart'); if(!c) return;
-      const ctx = c.getContext('2d'); c.width = c.parentElement.clientWidth - 20; c.height = 140;
+      const ctx = c.getContext('2d'); c.width = c.parentElement.clientWidth - 28; c.height = 150;
       ctx.clearRect(0,0,c.width,c.height);
-      const base = new Date((document.getElementById('dashboardDate').value||'2026-12-29')+'T00:00:00Z');
+      const base = new Date((document.getElementById('dashboardDate').value||'2027-01-01')+'T00:00:00Z');
       const days = [];
-      for(let i=0;i<14;i++){ const iso = new Date(base.getTime()+i*86400000).toISOString().slice(0,10);
+      for(let i=0;i<14;i++){
+        const iso = new Date(base.getTime()+i*86400000).toISOString().slice(0,10);
         days.push({ iso, inc:db.tx.filter(x=>x.date===iso&&x.type==='دخل').reduce((s,x)=>s+x.amt,0), exp:db.tx.filter(x=>x.date===iso&&x.type==='مصروف').reduce((s,x)=>s+x.amt,0) });
       }
-      const max = Math.max(500,...days.flatMap(x=>[x.inc,x.exp]));
+      const max = Math.max(100,...days.flatMap(x=>[x.inc,x.exp]));
       const bw = (c.width-20)/days.length;
-      days.forEach((x,i)=>{ const px = 10+i*bw;
-        ctx.fillStyle='#0f766e'; ctx.fillRect(px,(x.inc/max)*90,bw*.38,-(x.inc/max)*90+115);
-        ctx.fillStyle='#b91c1c'; ctx.fillRect(px+bw*.42,115-(x.exp/max)*90,bw*.38,(x.exp/max)*90);
+      days.forEach((x,i)=>{
+        const px = 10+i*bw;
+        const ih = (x.inc/max)*105, eh = (x.exp/max)*105;
+        ctx.fillStyle='#0f766e'; ctx.fillRect(px,125-ih,bw*.36,ih);
+        ctx.fillStyle='#b91c1c'; ctx.fillRect(px+bw*.4,125-eh,bw*.36,eh);
       });
     }
+
+    function drawGauge(){
+      const c = document.getElementById('gaugeCanvas'); if(!c) return;
+      const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+      const d = document.getElementById('dashboardDate').value || '2027-01-01';
+      const inc = db.tx.filter(x=>x.date<=d&&x.type==='دخل').reduce((s,x)=>s+x.amt,0);
+      const exp = db.tx.filter(x=>x.date<=d&&x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+      const ratio = inc>0 ? Math.max(0,Math.min(1,exp/inc)) : (exp>0?1:0);
+      const cx=95, cy=92, r=68;
+      ctx.lineWidth=14;
+      ctx.strokeStyle='#dcfce7'; ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,Math.PI*1.45); ctx.stroke();
+      ctx.strokeStyle='#fef3c7'; ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI*1.45,Math.PI*1.75); ctx.stroke();
+      ctx.strokeStyle='#fee2e2'; ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI*1.75,Math.PI*2); ctx.stroke();
+      const ang = Math.PI + ratio*Math.PI;
+      ctx.strokeStyle='#0f172a'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(ang)*(r-6), cy+Math.sin(ang)*(r-6)); ctx.stroke();
+      document.getElementById('gaugeLabel').textContent = `نسبة الصرف للدخل: ${(ratio*100).toFixed(0)}%`;
+    }
+
     document.getElementById('dashboardDate').addEventListener('change', render);
     render();
   </script>
