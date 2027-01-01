@@ -3,599 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عماد حنا 2027 — الإدارة المالية الكاملة</title>
+  <title>عماد حنا 2027 — الإدارة المالية</title>
   <style>
-    :root {
-      --bg: #f3f6f5;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #1d4ed8;
-      --ok: #15803d;
-      --warn: #b45309;
-      --bad: #b91c1c;
-      --border: #e2e8f0;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      padding-bottom: 84px;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 14px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
-    .brand small { opacity: 0.9; font-size: 12px; display: block; }
-    .badge-saved {
-      background: rgba(255,255,255,0.18);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .container { max-width: 1200px; margin: 16px auto; padding: 0 14px; }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-    .card h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
-    .metric { font-size: 22px; font-weight: 800; margin: 2px 0; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .ok { color: var(--ok); }
-    .warn { color: var(--warn); }
-    .bad { color: var(--bad); }
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pill.ok { background: #dcfce7; color: var(--ok); }
-    .pill.warn { background: #fef3c7; color: var(--warn); }
-    .pill.bad { background: #fee2e2; color: var(--bad); }
-    .bar-wrap { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar { height: 100%; background: var(--primary); transition: width 0.25s ease; }
-    .bar.bad { background: #dc2626; }
-    .bar.warn { background: #d97706; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-    input, select, textarea {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 13px;
-      background: #fff;
-      color: var(--ink);
-    }
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-blue { background: var(--accent); color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-dark { background: #0f172a; color: #fff; }
-    .btn-soft { background: #f1f5f9; color: var(--ink); border: 1px solid #cbd5e1; }
-    .btn-danger { background: #fee2e2; color: var(--bad); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: right; }
-    th { background: #f8fafc; font-weight: 700; position: sticky; top: 0; }
-    .fab {
-      position: fixed;
-      left: 18px;
-      bottom: 18px;
-      z-index: 40;
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.35);
-      font-size: 14px;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15,23,42,0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
-    svg.ico { width: 16px; height: 16px; flex-shrink: 0; }
-    @media print {
-      header, .tabs, .fab, .no-print, .modal-backdrop { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .panel { display: block !important; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
-    }
+    :root { --bg:#f3f6f5; --card:#fff; --ink:#0f172a; --muted:#64748b; --primary:#0f766e; --primary-dark:#115e59; --border:#e2e8f0; --ok:#15803d; --bad:#b91c1c; --radius:14px; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+    header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:14px 18px;position:sticky;top:0;z-index:30}
+    .header-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .container{max-width:1100px;margin:16px auto;padding:0 14px}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+    .tab-btn{border:1px solid var(--border);background:#fff;color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;font-weight:700}
+    .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .panel{display:none}.panel.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+    .metric{font-size:22px;font-weight:800;margin-top:4px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    input,select{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-family:inherit}
+    button{border:none;border-radius:8px;padding:9px 14px;font-family:inherit;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}.btn-soft{background:#f1f5f9;color:var(--ink);border:1px solid #cbd5e1}.btn-danger{background:#fee2e2;color:var(--bad)}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--border);padding:8px;text-align:right}
+    .fab{position:fixed;left:18px;bottom:18px;z-index:40;background:var(--primary);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+    .modal-backdrop.open{display:flex}
+    .modal{background:#fff;width:100%;max-width:460px;border-radius:var(--radius);padding:18px}
+    .field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+    @media print{header,.tabs,.fab,.no-print,.modal-backdrop{display:none!important}.panel{display:block!important}}
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-        </svg>
-        <div>
-          <h1>عماد حنا 2027 — الإدارة المالية</h1>
-          <small id="fiscalRangeLabel">السنة المالية: 2026-12-29 إلى 2027-12-31</small>
-        </div>
+      <div>
+        <strong>عماد حنا 2027 — الإدارة المالية</strong>
+        <div style="font-size:12px;opacity:.9">السنة المالية: 2026-12-29 إلى 2027-12-31</div>
       </div>
-      <div class="row" style="margin:0">
-        <span class="badge-saved" id="saveStatus">محفوظ تلقائياً</span>
-        <button class="btn-soft no-print" onclick="window.print()">حفظ PDF</button>
+      <div class="row no-print">
+        <span id="saveStatus" style="font-size:12px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px">محفوظ تلقائياً</span>
+        <button class="btn-soft" type="button" onclick="window.print()">حفظ PDF</button>
       </div>
     </div>
   </header>
 
   <div class="container">
-    <nav class="tabs no-print" id="tabsBar">
-      <button class="tab-btn active" data-tab="dashboard">لوحة المتابعة</button>
-      <button class="tab-btn" data-tab="daily-target">متابعة المستهدف اليومي</button>
-      <button class="tab-btn" data-tab="journal">اليومي</button>
-      <button class="tab-btn" data-tab="monthly">الملخص الشهري</button>
-      <button class="tab-btn" data-tab="goals-installments">الأهداف والأقساط</button>
-      <button class="tab-btn" data-tab="weekly">الملخص الأسبوعي</button>
-      <button class="tab-btn" data-tab="analysis">تحليل الدخل والمصاريف</button>
-      <button class="tab-btn" data-tab="month-search">بحث وتحليل الشهر</button>
-      <button class="tab-btn" data-tab="loan-planner">قالب خطة قسط جديد</button>
-      <button class="tab-btn" data-tab="reports-backup">التقارير والنسخ الاحتياطي</button>
+    <nav class="tabs no-print">
+      <button class="tab-btn active" type="button" data-tab="dashboard">لوحة المتابعة</button>
+      <button class="tab-btn" type="button" data-tab="journal">اليومي</button>
+      <button class="tab-btn" type="button" data-tab="installments">الأهداف والأقساط</button>
+      <button class="tab-btn" type="button" data-tab="backup">التقارير والنسخ الاحتياطي</button>
     </nav>
 
-    <!-- 1. لوحة المتابعة -->
     <section class="panel active" id="tab-dashboard">
       <div class="card" style="margin-bottom:12px">
         <div class="row" style="justify-content:space-between">
-          <div>
-            <strong>ملخص الأداء المالي اليومي</strong>
-            <div class="sub" id="dayProgressLabel">اليوم 1</div>
-          </div>
-          <div class="row" style="margin:0">
-            <label class="sub">عرض يوم:</label>
-            <input type="date" id="dashboardDate" />
-            <span class="pill" id="overallStatusPill">—</span>
+          <strong>ملخص الأداء المالي اليومي</strong>
+          <div class="row">
+            <label>عرض يوم:</label>
+            <input type="date" id="dashboardDate" value="2026-12-29" />
           </div>
         </div>
       </div>
-
-      <div class="grid" id="dashCards"></div>
-
       <div class="grid">
-        <div class="card">
-          <h3>الدخل مقابل المستهدف السنوي (600,000 ج.م)</h3>
-          <div class="metric" id="incActualLabel">0 ج.م</div>
-          <div class="sub" id="incTargetSub"></div>
-          <div class="bar-wrap"><div class="bar" id="incBar"></div></div>
-        </div>
-        <div class="card">
-          <h3>المصروفات مقابل السقف السنوي (450,000 ج.م)</h3>
-          <div class="metric" id="expActualLabel">0 ج.م</div>
-          <div class="sub" id="expTargetSub"></div>
-          <div class="bar-wrap"><div class="bar" id="expBar"></div></div>
-        </div>
-        <div class="card">
-          <h3>مستهدف الادخار السنوي (150,000 ج.م)</h3>
-          <div class="metric" id="savActualLabel">0 ج.م</div>
-          <div class="sub" id="savTargetSub"></div>
-          <div class="bar-wrap"><div class="bar" id="savBar"></div></div>
-        </div>
+        <div class="card"><div>الدخل حتى اليوم (هدف 600,000)</div><div class="metric ok" id="mInc">0 ج.م</div></div>
+        <div class="card"><div>المصروفات حتى اليوم (سقف 450,000)</div><div class="metric bad" id="mExp">0 ج.م</div></div>
+        <div class="card"><div>صافي الادخار (هدف 150,000)</div><div class="metric" id="mSav">0 ج.م</div></div>
       </div>
-
       <div class="card">
-        <h3>مؤشر الدخل والمصروفات اليومي (رسم بياني)</h3>
-        <canvas id="dashChart" height="110"></canvas>
+        <strong>مؤشر الدخل والمصروفات (14 يوماً)</strong>
+        <canvas id="dashChart" height="140" style="width:100%;display:block;margin-top:8px"></canvas>
       </div>
     </section>
 
-    <!-- 2. متابعة المستهدف اليومي -->
-    <section class="panel" id="tab-daily-target">
-      <div class="grid" id="dailyTargetSummary"></div>
-      <div class="card">
-        <h3>جدول متابعة المستهدف اليومي (الفعلي والتراكمي)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>التاريخ</th>
-                <th>المستهدف اليومي</th>
-                <th>الفعلي (دخل اليوم)</th>
-                <th>الفرق اليومي</th>
-                <th>المتبقي</th>
-                <th>الحالة</th>
-                <th>النسبة</th>
-                <th>التراكمي</th>
-                <th>التفصيل</th>
-              </tr>
-            </thead>
-            <tbody id="dailyTargetBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. اليومي -->
     <section class="panel" id="tab-journal">
       <div class="card">
-        <div class="row" style="justify-content:space-between">
-          <h3>سجل الحركات اليومية (إضافة / تعديل / حذف)</h3>
-          <div class="row" style="margin:0">
-            <select id="filterType">
-              <option value="all">كل الأنواع</option>
-              <option value="دخل">دخل</option>
-              <option value="مصروف">مصروف</option>
-            </select>
-            <input type="text" id="filterText" placeholder="بحث في البند أو الملاحظات..." />
-            <button class="btn-primary" onclick="openTxModal()">+ إضافة حركة</button>
-          </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <strong>سجل الحركات اليومية</strong>
+          <button class="btn-primary" type="button" onclick="openTxModal()">+ إضافة حركة</button>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>التاريخ</th>
-                <th>النوع</th>
-                <th>البند / التصنيف</th>
-                <th>القيمة (EGP)</th>
-                <th>ملاحظات وتفاصيل</th>
-                <th class="no-print">إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="journalBody"></tbody>
-          </table>
-        </div>
+        <table>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>القيمة</th><th>ملاحظات</th><th class="no-print">إجراءات</th></tr></thead>
+          <tbody id="journalBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 4. الملخص الشهري -->
-    <section class="panel" id="tab-monthly">
+    <section class="panel" id="tab-installments">
       <div class="card">
-        <h3>الملخص الشهري (12 فترة + إكسيت)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الشهر</th>
-                <th>من</th>
-                <th>إلى</th>
-                <th>الأيام</th>
-                <th>مستهدف الدخل</th>
-                <th>الدخل الفعلي</th>
-                <th>سقف المصروف</th>
-                <th>المصروف الفعلي</th>
-                <th>صافي الادخار</th>
-                <th>الإنجاز</th>
-                <th>أوفر تايم</th>
-                <th>راتب إكسيت</th>
-                <th>إجمالي إكسيت</th>
-              </tr>
-            </thead>
-            <tbody id="monthlyBody"></tbody>
-          </table>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <strong>الأقساط الشهرية</strong>
+          <button class="btn-primary" type="button" onclick="openInstModal()">+ إضافة قسط</button>
         </div>
+        <table>
+          <thead><tr><th>القسط</th><th>القيمة الشهرية</th><th>يوم الاستحقاق</th><th>ملاحظة</th><th class="no-print">إجراءات</th></tr></thead>
+          <tbody id="instBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 5. الأهداف والأقساط -->
-    <section class="panel" id="tab-goals-installments">
-      <div class="grid" id="installmentsSummary"></div>
-      <div class="card" style="margin-bottom:12px">
-        <div class="row" style="justify-content:space-between">
-          <h3>جدول الأقساط والالتزامات الثابتة الشهرية</h3>
-          <button class="btn-primary" onclick="openInstModal()">+ إضافة قسط</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>البند / اسم القسط</th>
-                <th>القيمة الشهرية</th>
-                <th>يوم الاستحقاق</th>
-                <th>المخصص اليومي</th>
-                <th>المدفوع هذا الشهر</th>
-                <th>المتبقي</th>
-                <th>الحالة</th>
-                <th>ملاحظة</th>
-                <th class="no-print">إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="installmentsBody"></tbody>
-          </table>
-        </div>
-      </div>
+    <section class="panel" id="tab-backup">
       <div class="card">
-        <h3>البنود الأساسية للمصاريف والخطة اليومية</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>البند</th>
-                <th>النسبة</th>
-                <th>المسموح يومياً</th>
-                <th>الميزانية الشهرية</th>
-                <th>الفعلي هذا الشهر</th>
-                <th>الحالة</th>
-              </tr>
-            </thead>
-            <tbody id="categoriesBudgetBody"></tbody>
-          </table>
+        <strong>النسخ الاحتياطي والاستيراد</strong>
+        <div class="row no-print" style="margin-top:10px">
+          <button class="btn-primary" type="button" onclick="exportJSON()">تصدير JSON</button>
+          <label class="btn-soft" style="cursor:pointer">استيراد JSON <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" /></label>
+          <button class="btn-danger" type="button" onclick="resetData()">استعادة الافتراضي</button>
         </div>
-      </div>
-    </section>
-
-    <!-- 6. الملخص الأسبوعي -->
-    <section class="panel" id="tab-weekly">
-      <div class="card">
-        <h3>الملخص الأسبوعي (53 أسبوعاً)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الأسبوع</th>
-                <th>من</th>
-                <th>إلى</th>
-                <th>الأيام</th>
-                <th>مستهدف الدخل</th>
-                <th>الدخل الفعلي</th>
-                <th>سقف المصروف</th>
-                <th>المصروف الفعلي</th>
-                <th>الادخار الفعلي</th>
-                <th>الإنجاز</th>
-              </tr>
-            </thead>
-            <tbody id="weeklyBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. تحليل الدخل والمصاريف -->
-    <section class="panel" id="tab-analysis">
-      <div class="grid">
-        <div class="card">
-          <h3>تحليل مصادر الدخل</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>المصدر</th><th>الإجمالي</th><th>النسبة</th><th>الترتيب</th></tr></thead>
-              <tbody id="incomeAnalysisBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card">
-          <h3>تحليل بنود المصاريف</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>البند</th><th>الإجمالي</th><th>النسبة</th><th>الترتيب</th></tr></thead>
-              <tbody id="expenseAnalysisBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. بحث وتحليل الشهر -->
-    <section class="panel" id="tab-month-search">
-      <div class="card" style="margin-bottom:12px">
-        <div class="row">
-          <label><strong>اختر الشهر:</strong></label>
-          <select id="monthSearchSelect"></select>
-          <span class="sub" id="monthSearchRange"></span>
-        </div>
-      </div>
-      <div class="grid" id="monthSearchCards"></div>
-      <div class="card">
-        <h3>حركات الشهر المختار</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>القيمة</th><th>ملاحظات</th></tr></thead>
-            <tbody id="monthSearchBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. قالب خطة قسط جديد -->
-    <section class="panel" id="tab-loan-planner">
-      <div class="card" style="margin-bottom:12px">
-        <h3>قالب خطة سداد قسط جديد (1 إلى 36 شهراً)</h3>
-        <div class="grid">
-          <div class="field"><label>اسم البنك / القسط</label><input id="loanName" value="بنك مصر القرض" /></div>
-          <div class="field"><label>القيمة الشهرية (EGP)</label><input type="number" id="loanMonthly" value="2290" /></div>
-          <div class="field"><label>عدد الأشهر</label><input type="number" id="loanMonths" value="36" min="1" max="36" /></div>
-          <div class="field"><label>تاريخ أول قسط</label><input type="date" id="loanStart" value="2027-01-05" /></div>
-          <div class="field"><label>كلمة البحث في اليومي</label><input id="loanKeyword" value="بنك مصر القرض" /></div>
-        </div>
-        <div class="grid" id="loanSummaryCards"></div>
-      </div>
-      <div class="card">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>القسط</th><th>الشهر</th><th>تاريخ الاستحقاق</th><th>القيمة</th><th>المخصص اليومي</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th></tr>
-            </thead>
-            <tbody id="loanScheduleBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. التقارير والنسخ الاحتياطي -->
-    <section class="panel" id="tab-reports-backup">
-      <div class="card" style="margin-bottom:12px">
-        <h3>إرسال التقارير وحفظ PDF</h3>
-        <div class="row no-print">
-          <input type="text" id="reportPhone" placeholder="رقم واتساب / SMS (مثال: 2010xxxxxxxx)" />
-          <input type="email" id="reportEmail" placeholder="البريد الإلكتروني" />
-          <button class="btn-dark" onclick="window.print()">حفظ PDF</button>
-          <button class="btn-wa" onclick="shareWhatsApp()">إرسال واتساب</button>
-          <button class="btn-blue" onclick="shareEmail()">إرسال إيميل</button>
-          <button class="btn-soft" onclick="shareSMS()">إرسال SMS</button>
-          <button class="btn-soft" onclick="copySummary()">نسخ الملخص</button>
-        </div>
-        <textarea id="reportText" rows="7" style="width:100%" readonly></textarea>
-      </div>
-
-      <div class="card">
-        <h3>النسخ الاحتياطي والاستيراد (JSON / CSV)</h3>
-        <div class="row no-print">
-          <button class="btn-dark" onclick="exportJSON()">تصدير JSON</button>
-          <button class="btn-soft" onclick="exportCSV()">تصدير CSV (Excel)</button>
-          <label class="btn-blue" style="cursor:pointer">
-            استيراد JSON
-            <input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)" />
-          </label>
-          <button class="btn-danger" onclick="resetDemoData()">استعادة البيانات الافتراضية</button>
-        </div>
-        <p class="sub">ارفع ملف JSON على Google Drive أو iCloud Drive لحفظ نسخة احتياطية كاملة قابلة للاستعادة.</p>
       </div>
     </section>
   </div>
 
-  <button class="fab no-print" onclick="openTxModal()">+ إضافة حركة</button>
+  <button class="fab no-print" type="button" onclick="openTxModal()">+ إضافة حركة</button>
 
-  <!-- مودال إضافة/تعديل حركة -->
   <div class="modal-backdrop" id="txModal">
     <div class="modal">
-      <h3 id="txModalTitle" style="margin-top:0">إضافة حركة</h3>
+      <h3 id="txTitle" style="margin-top:0">إضافة حركة</h3>
       <input type="hidden" id="txId" />
-      <div class="field"><label>التاريخ</label><input type="date" id="txDate" required /></div>
-      <div class="field">
-        <label>النوع</label>
-        <select id="txType" onchange="syncTxCategories()">
-          <option value="دخل">دخل</option>
-          <option value="مصروف">مصروف</option>
-        </select>
-      </div>
-      <div class="field"><label>البند / التصنيف</label><select id="txCategory"></select></div>
-      <div class="field"><label>القيمة (EGP)</label><input type="number" id="txAmount" step="0.01" required /></div>
-      <div class="field"><label>ملاحظات وتفاصيل</label><input type="text" id="txNotes" /></div>
-      <div class="row" style="justify-content:flex-end;margin-top:14px">
-        <button class="btn-soft" onclick="closeModal('txModal')">إلغاء</button>
-        <button class="btn-primary" onclick="saveTx()">حفظ</button>
+      <div class="field"><label>التاريخ</label><input type="date" id="txDate" /></div>
+      <div class="field"><label>النوع</label><select id="txType"><option value="دخل">دخل</option><option value="مصروف">مصروف</option></select></div>
+      <div class="field"><label>البند</label><input id="txCat" value="مصاريف شخصية" /></div>
+      <div class="field"><label>القيمة (EGP)</label><input type="number" id="txAmt" step="0.01" /></div>
+      <div class="field"><label>ملاحظات</label><input id="txNotes" /></div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn-soft" type="button" onclick="closeModal('txModal')">إلغاء</button>
+        <button class="btn-primary" type="button" onclick="saveTx()">حفظ</button>
       </div>
     </div>
   </div>
 
-  <!-- مودال إضافة/تعديل قسط -->
   <div class="modal-backdrop" id="instModal">
     <div class="modal">
-      <h3 id="instModalTitle" style="margin-top:0">إضافة قسط</h3>
+      <h3 style="margin-top:0">إضافة / تعديل قسط</h3>
       <input type="hidden" id="instId" />
-      <div class="field"><label>اسم القسط</label><input id="instName" required /></div>
-      <div class="field"><label>القيمة الشهرية (EGP)</label><input type="number" id="instAmount" required /></div>
-      <div class="field"><label>يوم الاستحقاق (1-31)</label><input type="number" id="instDay" min="1" max="31" value="1" /></div>
-      <div class="field"><label>ملاحظة المدة / الإجمالي</label><input id="instNote" /></div>
-      <div class="row" style="justify-content:flex-end;margin-top:14px">
-        <button class="btn-soft" onclick="closeModal('instModal')">إلغاء</button>
-        <button class="btn-primary" onclick="saveInst()">حفظ</button>
+      <div class="field"><label>اسم القسط</label><input id="instName" /></div>
+      <div class="field"><label>القيمة الشهرية</label><input type="number" id="instAmt" /></div>
+      <div class="field"><label>يوم الاستحقاق</label><input type="number" id="instDay" min="1" max="31" value="5" /></div>
+      <div class="field"><label>ملاحظة</label><input id="instNote" /></div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn-soft" type="button" onclick="closeModal('instModal')">إلغاء</button>
+        <button class="btn-primary" type="button" onclick="saveInst()">حفظ</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'emad_hanna_2027_full_v1';
-    const FISCAL_START = '2026-12-29';
-    const FISCAL_END = '2027-12-31';
-    const ANNUAL_INCOME_TARGET = 600000;
-    const ANNUAL_EXPENSE_CAP = 450000;
-    const ANNUAL_SAVINGS_GOAL = 150000;
+    const KEY = 'emad_hanna_2027_clean_v1';
+    const DEF = {
+      tx: [
+        { id:'1', date:'2026-12-29', type:'دخل', cat:'راتب / دخل أساسي', amt:650, notes:'راتب اكسيت' },
+        { id:'2', date:'2026-12-29', type:'مصروف', cat:'مصاريف شخصية', amt:120, notes:'مصروف اليوم' }
+      ],
+      inst: [
+        { id:'i1', name:'بنك مصر', amt:2280, day:5, note:'' },
+        { id:'i2', name:'قسط بنك CIB', amt:7820, day:30, note:'24 شهراً' }
+      ]
+    };
+    let db = load();
+    function load(){ try{ const r = JSON.parse(localStorage.getItem(KEY)); return r && Array.isArray(r.tx) ? r : JSON.parse(JSON.stringify(DEF)); }catch{ return JSON.parse(JSON.stringify(DEF)); } }
+    function save(){ localStorage.setItem(KEY, JSON.stringify(db)); document.getElementById('saveStatus').textContent='محفوظ تلقائياً'; render(); }
+    function fmt(n){ return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' ج.م'; }
 
-    const INCOME_CATS = ['راتب / دخل أساسي', 'أوفر تايم', 'عمولات', 'عمل خاص / إضافي'];
-    const EXPENSE_CATS = ['مصاريف البيت', 'مصاريف شخصية', 'مصاريف السيارة', 'مصاريف الأقساط', 'مصاريف المكتب / عهد', 'أخرى'];
-    const BUDGET_ROWS = [
-      { name: 'مصاريف البيت', ratio: 0.40 },
-      { name: 'مصاريف شخصية', ratio: 0.15 },
-      { name: 'مصاريف السيارة', ratio: 0.15 },
-      { name: 'مصاريف الأقساط', ratio: 0.20 },
-      { name: 'مصاريف المكتب / عهد', ratio: 0.05 },
-      { name: 'أخرى', ratio: 0.05 }
-    ];
+    document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+      drawChart();
+    }));
 
-    const MONTHS_2027 = [
-      { id: 'm1', label: 'شهر 1 (ديسمبر 26 - يناير 27)', start: '2026-12-29', end: '2027-01-31' },
-      { id: 'm2', label: 'شهر 2 (فبراير 2027)', start: '2027-02-01', end: '2027-02-28' },
-      { id: 'm3', label: 'شهر 3 (مارس 2027)', start: '2027-03-01', end: '2027-03-31' },
-      { id: 'm4', label: 'شهر 4 (أبريل 2027)', start: '2027-04-01', end: '2027-04-30' },
-      { id: 'm5', label: 'شهر 5 (مايو 2027)', start: '2027-05-01', end: '2027-05-31' },
-      { id: 'm6', label: 'شهر 6 (يونيو 2027)', start: '2027-06-01', end: '2027-06-30' },
-      { id: 'm7', label: 'شهر 7 (يوليو 2027)', start:
+    function openTxModal(id){
+      const t = id ? db.tx.find(x=>x.id===id) : null;
+      document.getElementById('txTitle').textContent = t ? 'تعديل حركة' : 'إضافة حركة';
+      document.getElementById('txId').value = t ? t.id : '';
+      document.getElementById('txDate').value = t ? t.date : (document.getElementById('dashboardDate').value || '2026-12-29');
+      document.getElementById('txType').value = t ? t.type : 'مصروف';
+      document.getElementById('txCat').value = t ? t.cat : 'مصاريف شخصية';
+      document.getElementById('txAmt').value = t ? t.amt : '';
+      document.getElementById('txNotes').value = t ? (t.notes||'') : '';
+      document.getElementById('txModal').classList.add('open');
+    }
+    function saveTx(){
+      const id = document.getElementById('txId').value;
+      const rec = { id: id||String(Date.now()), date: document.getElementById('txDate').value, type: document.getElementById('txType').value, cat: document.getElementById('txCat').value.trim()||'أخرى', amt: Number(document.getElementById('txAmt').value)||0, notes: document.getElementById('txNotes').value.trim() };
+      if(!rec.date || rec.amt<=0) return alert('أدخل تاريخاً وقيمة صحيحة.');
+      if(id) db.tx = db.tx.map(x=>x.id===id?rec:x); else db.tx.push(rec);
+      save(); closeModal('txModal');
+    }
+    function delTx(id){ if(confirm('حذف الحركة؟')){ db.tx = db.tx.filter(x=>x.id!==id); save(); } }
+
+    function openInstModal(id){
+      const i = id ? db.inst.find(x=>x.id===id) : null;
+      document.getElementById('instId').value = i ? i.id : '';
+      document.getElementById('instName').value = i ? i.name : '';
+      document.getElementById('instAmt').value = i ? i.amt : '';
+      document.getElementById('instDay').value = i ? i.day : 5;
+      document.getElementById('instNote').value = i ? (i.note||'') : '';
+      document.getElementById('instModal').classList.add('open');
+    }
+    function saveInst(){
+      const id = document.getElementById('instId').value;
+      const rec = { id: id||String(Date.now()), name: document.getElementById('instName').value.trim()||'قسط', amt: Number(document.getElementById('instAmt').value)||0, day: Number(document.getElementById('instDay').value)||1, note: document.getElementById('instNote').value.trim() };
+      if(id) db.inst = db.inst.map(x=>x.id===id?rec:x); else db.inst.push(rec);
+      save(); closeModal('instModal');
+    }
+    function delInst(id){ if(confirm('حذف القسط؟')){ db.inst = db.inst.filter(x=>x.id!==id); save(); } }
+    function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+    function exportJSON(){
+      const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'emad-2027-backup.json'; a.click();
+    }
+    function importJSON(e){
+      const f = e.target.files?.[0]; if(!f) return;
+      const r = new FileReader(); r.onload = ()=>{ try{ const p = JSON.parse(r.result); if(!Array.isArray(p.tx)) throw 0; db = { tx:p.tx, inst:Array.isArray(p.inst)?p.inst:db.inst }; save(); alert('تم الاستيراد.'); }catch{ alert('ملف غير صالح.'); } };
+      r.readAsText(f); e.target.value='';
+    }
+    function resetData(){ if(confirm('استعادة البيانات الافتراضية؟')){ db = JSON.parse(JSON.stringify(DEF)); save(); } }
+
+    function render(){
+      const d = document.getElementById('dashboardDate').value || '2026-12-29';
+      const inc = db.tx.filter(x=>x.date<=d && x.type==='دخل').reduce((s,x)=>s+x.amt,0);
+      const exp = db.tx.filter(x=>x.date<=d && x.type==='مصروف').reduce((s,x)=>s+x.amt,0);
+      document.getElementById('mInc').textContent = fmt(inc);
+      document.getElementById('mExp').textContent = fmt(exp);
+      const sav = document.getElementById('mSav'); sav.textContent = fmt(inc-exp); sav.className = 'metric '+(inc-exp>=0?'ok':'bad');
+
+      document.getElementById('journalBody').innerHTML = [...db.tx].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`
+        <tr><td>${x.date}</td><td>${x.type}</td><td>${x.cat}</td><td>${fmt(x.amt)}</td><td>${x.notes||'—'}</td>
+        <td class="no-print"><button class="btn-soft" type="button" onclick="openTxModal('${x.id}')">تعديل</button> <button class="btn-danger" type="button" onclick="delTx('${x.id}')">حذف</button></td></tr>
+      `).join('');
+
+      document.getElementById('instBody').innerHTML = db.inst.map(i=>`
+        <tr><td>${i.name}</td><td>${fmt(i.amt)}</td><td>${i.day}</td><td>${i.note||'—'}</td>
+        <td class="no-print"><button class="btn-soft" type="button" onclick="openInstModal('${i.id}')">تعديل</button> <button class="btn-danger" type="button" onclick="delInst('${i.id}')">حذف</button></td></tr>
+      `).join('');
+      drawChart();
+    }
+    function drawChart(){
+      const c = document.getElementById('dashChart'); if(!c) return;
+      const ctx = c.getContext('2d'); c.width = c.parentElement.clientWidth - 20; c.height = 140;
+      ctx.clearRect(0,0,c.width,c.height);
+      const base = new Date((document.getElementById('dashboardDate').value||'2026-12-29')+'T00:00:00Z');
+      const days = [];
+      for(let i=0;i<14;i++){ const iso = new Date(base.getTime()+i*86400000).toISOString().slice(0,10);
+        days.push({ iso, inc:db.tx.filter(x=>x.date===iso&&x.type==='دخل').reduce((s,x)=>s+x.amt,0), exp:db.tx.filter(x=>x.date===iso&&x.type==='مصروف').reduce((s,x)=>s+x.amt,0) });
+      }
+      const max = Math.max(500,...days.flatMap(x=>[x.inc,x.exp]));
+      const bw = (c.width-20)/days.length;
+      days.forEach((x,i)=>{ const px = 10+i*bw;
+        ctx.fillStyle='#0f766e'; ctx.fillRect(px,(x.inc/max)*90,bw*.38,-(x.inc/max)*90+115);
+        ctx.fillStyle='#b91c1c'; ctx.fillRect(px+bw*.42,115-(x.exp/max)*90,bw*.38,(x.exp/max)*90);
+      });
+    }
+    document.getElementById('dashboardDate').addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
